@@ -24397,7 +24397,7 @@
           },
           {
             "name": "statusId",
-            "description": "The Node ID of the planning status the issue starts in. It must be an open one\nlisted in the owner's planningStatuses. If you don't have permission to set\nthe status, it's ignored and the issue starts in Backlog. Issue statuses are\nin public preview and subject to change.",
+            "description": "The Node ID of the planning status the issue starts in. It must be an open one\nlisted in the owner's planningStatuses. If you don't have permission to set\nthe status, it's ignored and the issue starts in Backlog. Issue statuses are\nin public preview and subject to change. They're rolling out gradually, so\nthey might not be available in your repositories yet.",
             "type": {
               "kind": "SCALAR",
               "name": "ID",
@@ -56422,7 +56422,7 @@
           },
           {
             "name": "status",
-            "description": "The status of this issue, or null when it has none. Issue statuses are in public preview and subject to change.",
+            "description": "The status of this issue, or null when it has none or issue statuses aren't\navailable in the repository. Issue statuses are in public preview and subject\nto change. They're rolling out gradually, so they might not be available in\nyour repositories yet.",
             "args": [],
             "type": {
               "kind": "OBJECT",
@@ -57190,7 +57190,7 @@
           },
           {
             "name": "viewerCanSetStatus",
-            "description": "Whether the viewer can set this issue's status. Issue statuses are in public preview and subject to change.",
+            "description": "Whether the viewer can set this issue's status. Issue statuses are in public\npreview and subject to change. They're rolling out gradually, so they might\nnot be available in your repositories yet.",
             "args": [],
             "type": {
               "kind": "NON_NULL",
@@ -78844,7 +78844,7 @@
           },
           {
             "name": "setIssueStatus",
-            "description": "Sets the status of an issue, closing or reopening it when the status calls for\nit. Issue statuses are in public preview and subject to change.",
+            "description": "Sets the status of an issue, closing or reopening it when the status calls for\nit. Issue statuses are in public preview and subject to change. They're\nrolling out gradually, so they might not be available in your repositories yet.",
             "args": [
               {
                 "name": "input",
@@ -78895,35 +78895,6 @@
             "type": {
               "kind": "OBJECT",
               "name": "SetOrganizationInteractionLimitPayload",
-              "ofType": null
-            },
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
-            "name": "setPullRequestStatus",
-            "description": "Sets the planning status of a pull request. For example, selecting a status in a closed\ncategory closes an open pull request without merging it, while selecting a status in an\nopen category reopens a closed, unmerged pull request. These transitions require the\ncorresponding native permissions and must satisfy native pull request checks. Merged pull\nrequests accept only Done. Planning status changes do not change draft or ready-for-review\nstate. Planning statuses are in public preview and subject to change.",
-            "args": [
-              {
-                "name": "input",
-                "description": "Parameters for SetPullRequestStatus",
-                "type": {
-                  "kind": "NON_NULL",
-                  "name": null,
-                  "ofType": {
-                    "name": "SetPullRequestStatusInput",
-                    "kind": "INPUT_OBJECT",
-                    "ofType": null
-                  }
-                },
-                "defaultValue": null,
-                "isDeprecated": false,
-                "deprecationReason": null
-              }
-            ],
-            "type": {
-              "kind": "OBJECT",
-              "name": "SetPullRequestStatusPayload",
               "ofType": null
             },
             "isDeprecated": false,
@@ -94513,7 +94484,7 @@
           },
           {
             "name": "planningStatuses",
-            "description": "The planning statuses issues in the organization's repositories can be in.\nPlanning statuses are returned in display order. Issue statuses are in public\npreview and subject to change.",
+            "description": "The planning statuses issues in the organization's repositories can be in, or\nnull when issue statuses aren't available. Planning statuses are returned in\ndisplay order. Issue statuses are in public preview and subject to change.\nThey're rolling out gradually, so they might not be available in your\nrepositories yet.",
             "args": [
               {
                 "name": "after",
@@ -104342,13 +104313,13 @@
       {
         "kind": "OBJECT",
         "name": "PlanningStatus",
-        "description": "A planning status an issue or pull request can be in.",
+        "description": "A planning status an issue can be in. Issue statuses are in public preview and\nsubject to change. They're rolling out gradually, so they might not be available\nin your repositories yet.",
         "specifiedByURL": null,
         "isOneOf": null,
         "fields": [
           {
             "name": "category",
-            "description": "The category of the planning status, which decides whether the issue or pull request is open or closed.",
+            "description": "The category of the planning status, which decides whether the issue is open or closed.",
             "args": [],
             "type": {
               "kind": "NON_NULL",
@@ -104409,7 +104380,7 @@
       {
         "kind": "OBJECT",
         "name": "PlanningStatusCategory",
-        "description": "The category of a planning status, which decides whether the issue or pull request is open or closed.",
+        "description": "The category of a planning status, which decides whether the issue is open or\nclosed. Issue statuses are in public preview and subject to change. They're\nrolling out gradually, so they might not be available in your repositories yet.",
         "specifiedByURL": null,
         "isOneOf": null,
         "fields": [
@@ -104447,7 +104418,7 @@
           },
           {
             "name": "state",
-            "description": "The state an issue or pull request in this category has.",
+            "description": "The state an issue in this category has.",
             "args": [],
             "type": {
               "kind": "NON_NULL",
@@ -104463,7 +104434,7 @@
           },
           {
             "name": "stateReason",
-            "description": "The reason an issue or pull request in this category was closed, or null when the category is open.",
+            "description": "The reason a closed issue in this category was closed, or null when the category is open.",
             "args": [],
             "type": {
               "kind": "ENUM",
@@ -118605,18 +118576,6 @@
             "deprecationReason": null
           },
           {
-            "name": "planningStatus",
-            "description": "The assigned planning status of this pull request, or null when it has none.\nPlanning statuses are in public preview and subject to change.",
-            "args": [],
-            "type": {
-              "kind": "OBJECT",
-              "name": "PlanningStatus",
-              "ofType": null
-            },
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
             "name": "potentialMergeCommit",
             "description": "The commit that GitHub automatically generated to test if this pull request\ncould be merged. This field will not return a value if the pull request is\nmerged, or if the test merge commit is still being generated. See the\n`mergeable` field for more details on the mergeability of the pull request.",
             "args": [],
@@ -120066,22 +120025,6 @@
           {
             "name": "viewerCanReopen",
             "description": "Indicates if the object can be reopened by the viewer.",
-            "args": [],
-            "type": {
-              "kind": "NON_NULL",
-              "name": null,
-              "ofType": {
-                "name": "Boolean",
-                "kind": "SCALAR",
-                "ofType": null
-              }
-            },
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
-            "name": "viewerCanSetPlanningStatus",
-            "description": "Whether the viewer can set this pull request's planning status.",
             "args": [],
             "type": {
               "kind": "NON_NULL",
@@ -144892,7 +144835,7 @@
           },
           {
             "name": "planningStatuses",
-            "description": "The planning statuses issues in this repository can be in. Planning statuses\nare returned in display order. Issue statuses are in public preview and\nsubject to change.",
+            "description": "The planning statuses issues in this repository can be in, or null when issue\nstatuses aren't available for this repository or viewer. Planning statuses are\nreturned in display order. Issue statuses are in public preview and subject to\nchange. They're rolling out gradually, so they might not be available in your\nrepositories yet.",
             "args": [
               {
                 "name": "after",
@@ -160342,100 +160285,6 @@
             "type": {
               "kind": "OBJECT",
               "name": "Organization",
-              "ofType": null
-            },
-            "isDeprecated": false,
-            "deprecationReason": null
-          }
-        ],
-        "inputFields": null,
-        "interfaces": [],
-        "enumValues": null,
-        "possibleTypes": null
-      },
-      {
-        "kind": "INPUT_OBJECT",
-        "name": "SetPullRequestStatusInput",
-        "description": "Autogenerated input type of SetPullRequestStatus",
-        "specifiedByURL": null,
-        "isOneOf": false,
-        "fields": null,
-        "inputFields": [
-          {
-            "name": "clientMutationId",
-            "description": "A unique identifier for the client performing the mutation.",
-            "type": {
-              "kind": "SCALAR",
-              "name": "String",
-              "ofType": null
-            },
-            "defaultValue": null,
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
-            "name": "pullRequestId",
-            "description": "The ID of the pull request to update.",
-            "type": {
-              "kind": "NON_NULL",
-              "name": null,
-              "ofType": {
-                "name": "ID",
-                "kind": "SCALAR",
-                "ofType": null
-              }
-            },
-            "defaultValue": null,
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
-            "name": "statusId",
-            "description": "The ID of the planning status to set.",
-            "type": {
-              "kind": "NON_NULL",
-              "name": null,
-              "ofType": {
-                "name": "ID",
-                "kind": "SCALAR",
-                "ofType": null
-              }
-            },
-            "defaultValue": null,
-            "isDeprecated": false,
-            "deprecationReason": null
-          }
-        ],
-        "interfaces": null,
-        "enumValues": null,
-        "possibleTypes": null
-      },
-      {
-        "kind": "OBJECT",
-        "name": "SetPullRequestStatusPayload",
-        "description": "Autogenerated return type of SetPullRequestStatus.",
-        "specifiedByURL": null,
-        "isOneOf": null,
-        "fields": [
-          {
-            "name": "clientMutationId",
-            "description": "A unique identifier for the client performing the mutation.",
-            "args": [],
-            "type": {
-              "kind": "SCALAR",
-              "name": "String",
-              "ofType": null
-            },
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
-            "name": "pullRequest",
-            "description": "The updated pull request.",
-            "args": [],
-            "type": {
-              "kind": "OBJECT",
-              "name": "PullRequest",
               "ofType": null
             },
             "isDeprecated": false,
@@ -182369,7 +182218,7 @@
           },
           {
             "name": "statusId",
-            "description": "The Node ID of the planning status to move the issue into. It must be one\nlisted in the owner's planningStatuses. The planning status decides whether\nthe issue is open or closed and why, so the issue is closed or reopened if\nneeded. `state` or `stateInput` can also be sent, but only with the same state\nand close reason as the planning status, and without `suggest: true`. When the\nplanning status closes the issue, `stateInput.rationale` is used as the close\nrationale, and a Duplicate planning status takes the issue it duplicates from\n`stateInput.duplicateIssueId`. The issue's status can't be cleared. Issue\nstatuses are in public preview and subject to change.",
+            "description": "The Node ID of the planning status to move the issue into. It must be one\nlisted in the owner's planningStatuses. The planning status decides whether\nthe issue is open or closed and why, so the issue is closed or reopened if\nneeded. `state` or `stateInput` can also be sent, but only with the same state\nand close reason as the planning status, and without `suggest: true`. When the\nplanning status closes the issue, `stateInput.rationale` is used as the close\nrationale, and a Duplicate planning status takes the issue it duplicates from\n`stateInput.duplicateIssueId`. The issue's status can't be cleared. Issue\nstatuses are in public preview and subject to change. They're rolling out\ngradually, so they might not be available in your repositories yet.",
             "type": {
               "kind": "SCALAR",
               "name": "ID",
@@ -189534,7 +189383,7 @@
           },
           {
             "name": "planningStatuses",
-            "description": "The planning statuses issues in the user's repositories can be in. Planning\nstatuses are returned in display order. Issue statuses are in public preview\nand subject to change.",
+            "description": "The planning statuses issues in the user's repositories can be in, or null\nwhen issue statuses aren't available. Planning statuses are returned in\ndisplay order. Issue statuses are in public preview and subject to change.\nThey're rolling out gradually, so they might not be available in your\nrepositories yet.",
             "args": [
               {
                 "name": "after",
